@@ -1,0 +1,16 @@
+[
+  {
+    "id": "seed-standup",
+    "title": "Stretch & grab a glass of water",
+    "dueAt": "2026-12-30T07:07:06.697Z",
+    "completed": false,
+    "createdAt": "2026-12-30T06:22:06.697Z"
+  },
+  {
+    "id": "seed-review",
+    "title": "Review Electron Windows build checklist",
+    "dueAt": "2026-12-30T09:22:06.697Z",
+    "completed": false,
+    "createdAt": "2026-12-30T06:22:06.697Z"
+  }
+]

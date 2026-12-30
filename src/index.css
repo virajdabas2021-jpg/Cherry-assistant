@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cherry-50: #fdf2f4;
+  --color-cherry-100: #fbe4e9;
+  --color-cherry-200: #f6cad5;
+  --color-cherry-500: #e13b5c;
+  --color-cherry-600: #d12649;
+  --color-cherry-700: #b31d3d;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: #111827;
+  background-color: #f6f7f9;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Character Animation States (Compositor-only transforms & opacity) */
+@keyframes cherry-idle-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes cherry-listen-breathe {
+  0%, 100% { transform: translateY(-2px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes cherry-think-tilt {
+  0%, 100% { transform: translateY(-3px) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+@keyframes cherry-speak-bounce {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  30% { transform: translateY(-5px) scaleY(1.03); }
+  65% { transform: translateY(-1px) scaleY(0.98); }
+}
+
+@keyframes cherry-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+@keyframes cherry-mouth-talk {
+  0%, 100% { transform: scaleY(0.35) scaleX(0.92); }
+  25% { transform: scaleY(1.15) scaleX(1); }
+  50% { transform: scaleY(0.55) scaleX(1.08); }
+  75% { transform: scaleY(1.3) scaleX(0.95); }
+}
+
+@keyframes cherry-ring-expand {
+  0% { transform: scale(0.88); opacity: 0.55; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+@keyframes cherry-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cherry-wave-bar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes cherry-ear-twitch {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-9deg); }
+  96% { transform: rotate(4deg); }
+}
+
+.anim-idle {
+  animation: cherry-idle-bob 3.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.anim-listening {
+  animation: cherry-listen-breathe 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.anim-thinking {
+  animation: cherry-think-tilt 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.anim-speaking {
+  animation: cherry-speak-bounce 0.62s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.anim-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cherry-blink 4.6s ease-in-out infinite;
+}
+
+.anim-mouth-talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cherry-mouth-talk 0.28s ease-in-out infinite;
+}
+
+.anim-ring-expand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cherry-ring-expand 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.anim-ring-expand-delayed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cherry-ring-expand 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s infinite;
+}
+
+.anim-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cherry-orbit 2.8s linear infinite;
+}
+
+.anim-ear-twitch {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: cherry-ear-twitch 5.4s ease-in-out infinite;
+}
+
+.anim-wave-1 { animation: cherry-wave-bar 0.72s ease-in-out infinite; }
+.anim-wave-2 { animation: cherry-wave-bar 0.72s ease-in-out 0.14s infinite; }
+.anim-wave-3 { animation: cherry-wave-bar 0.72s ease-in-out 0.28s infinite; }
+.anim-wave-4 { animation: cherry-wave-bar 0.72s ease-in-out 0.42s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-idle,
+  .anim-listening,
+  .anim-thinking,
+  .anim-speaking,
+  .anim-eye-blink,
+  .anim-mouth-talk,
+  .anim-ring-expand,
+  .anim-ring-expand-delayed,
+  .anim-orbit,
+  .anim-ear-twitch,
+  .anim-wave-1,
+  .anim-wave-2,
+  .anim-wave-3,
+  .anim-wave-4 {
+    animation: none !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CHERRY",
+  "description": "Hands-free Windows desktop AI virtual character assistant with local wake-word activation, multilingual English/Hindi/Hinglish voice understanding, animated desktop characters, and validated desktop automation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
